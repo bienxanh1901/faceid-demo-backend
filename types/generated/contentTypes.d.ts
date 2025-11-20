@@ -448,6 +448,10 @@ export interface ApiCompanyCompany extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     drivers: Schema.Attribute.Relation<'oneToMany', 'api::driver.driver'>;
+    face_id_events: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::face-id-event.face-id-event'
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -480,6 +484,10 @@ export interface ApiDriverDriver extends Struct.CollectionTypeSchema {
     did: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
+    face_id_events: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::face-id-event.face-id-event'
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -506,34 +514,26 @@ export interface ApiFaceIdEventFaceIdEvent extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    channel: Schema.Attribute.Integer & Schema.Attribute.Required;
-    company_cid: Schema.Attribute.String & Schema.Attribute.Required;
+    company: Schema.Attribute.Relation<'manyToOne', 'api::company.company'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     detail: Schema.Attribute.JSON & Schema.Attribute.Required;
-    device_id: Schema.Attribute.String & Schema.Attribute.Required;
+    drivers: Schema.Attribute.Relation<'manyToMany', 'api::driver.driver'>;
     image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
-    imei: Schema.Attribute.String & Schema.Attribute.Required;
-    latitude: Schema.Attribute.Float & Schema.Attribute.DefaultTo<0>;
-    license_plate: Schema.Attribute.String & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::face-id-event.face-id-event'
     > &
       Schema.Attribute.Private;
-    longitude: Schema.Attribute.Float & Schema.Attribute.DefaultTo<0>;
+    metadata: Schema.Attribute.JSON & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    speed: Schema.Attribute.Decimal & Schema.Attribute.DefaultTo<0>;
-    timestamp: Schema.Attribute.BigInteger & Schema.Attribute.Required;
     total_faces: Schema.Attribute.Integer & Schema.Attribute.Required;
     total_matched_faces: Schema.Attribute.Integer & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    vehicle_id: Schema.Attribute.String & Schema.Attribute.Required;
-    vehicle_status: Schema.Attribute.Integer & Schema.Attribute.Required;
   };
 }
 

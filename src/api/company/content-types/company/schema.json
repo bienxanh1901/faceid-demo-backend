@@ -25,6 +25,12 @@
       "relation": "oneToMany",
       "target": "api::driver.driver",
       "mappedBy": "company"
+    },
+    "face_id_events": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::face-id-event.face-id-event",
+      "mappedBy": "company"
     }
   }
 }

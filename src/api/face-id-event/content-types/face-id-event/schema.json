@@ -11,48 +11,6 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "channel": {
-      "type": "integer",
-      "required": true
-    },
-    "vehicle_id": {
-      "type": "string",
-      "required": true
-    },
-    "license_plate": {
-      "type": "string",
-      "required": true
-    },
-    "device_id": {
-      "type": "string",
-      "required": true
-    },
-    "imei": {
-      "type": "string",
-      "required": true
-    },
-    "latitude": {
-      "type": "float",
-      "required": false,
-      "default": 0
-    },
-    "longitude": {
-      "type": "float",
-      "default": 0
-    },
-    "vehicle_status": {
-      "type": "integer",
-      "required": true
-    },
-    "speed": {
-      "type": "decimal",
-      "required": false,
-      "default": 0
-    },
-    "timestamp": {
-      "type": "biginteger",
-      "required": true
-    },
     "image": {
       "type": "media",
       "multiple": false,
@@ -60,6 +18,10 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "metadata": {
+      "type": "json",
+      "required": true
     },
     "total_faces": {
       "type": "integer",
@@ -73,9 +35,17 @@
       "type": "json",
       "required": true
     },
-    "company_cid": {
-      "type": "string",
-      "required": true
+    "company": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::company.company",
+      "inversedBy": "face_id_events"
+    },
+    "drivers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::driver.driver",
+      "mappedBy": "face_id_events"
     }
   }
 }

@@ -32,6 +32,12 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "face_id_events": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::face-id-event.face-id-event",
+      "inversedBy": "drivers"
     }
   }
 }
